@@ -1,0 +1,93 @@
+/* ==== Base & Reset ==== */
+*,
+*::before,
+*::after { box-sizing: border-box; margin:0; padding:0; }
+html { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body {
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.container { width: 100%; max-width: 400px; }
+
+/* ==== Calculator ==== */
+.calculator {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* ==== Display ==== */
+.display {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  text-align: right;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  word-wrap: break-word;
+  word-break: break-all;
+}
+.previous-operand {
+  font-size: 1.2rem;
+  opacity: 0.7;
+  min-height: 1.5em;
+}
+.current-operand {
+  font-size: 2.5rem;
+  font-weight: bold;
+  min-height: 1.2em;
+}
+
+/* ==== Buttons Grid ==== */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+}
+button {
+  background: rgba(255, 255, 255, 0.25);
+  border: none;
+  border-radius: 12px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+button:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+button:active {
+  transform: translateY(0);
+}
+
+/* Special Buttons */
+.span-two { grid-column: span 2; }
+[data-action="clear"] { background: #e17055; }
+[data-action="clear"]:hover { background: #e8432a; }
+[data-action="delete"] { background: #fdcb6e; color: #2d3436; }
+[data-action="delete"]:hover { background: #f9b04b; }
+[data-action="equals"] { background: #00b894; }
+[data-action="equals"]:hover { background: #00a085; }
+[data-operation] { background: #74b9ff; }
+[data-operation]:hover { background: #4a9eff; }
+
+/* Responsive */
+@media (max-width: 480px) {
+  .current-operand { font-size: 2rem; }
+  button { font-size: 1.3rem; padding: 0.9rem; }
+}
